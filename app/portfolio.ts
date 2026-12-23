@@ -28,7 +28,13 @@ export const projects = [
   {
     name: "Dev Toolbox",
     description: "Utilities for formatting code and converting data.",
-    href: `${profile.github}/devtoolbox`,
+    href: "https://toolbox.josephcano.com/",
+  },
+  {
+    name: "Panama Pension Calculator",
+    description:
+      "A calculator that helps you understand how Panama’s pension rules apply to you.",
+    href: "https://pension.josephcano.com/",
   },
   {
     name: "GitMe",
