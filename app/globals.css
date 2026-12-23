@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "DM Sans Variable", sans-serif;
+  --color-canvas: var(--canvas);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-subtle: var(--subtle);
+  --color-accent: var(--accent);
+}
+
+:root {
+  color-scheme: light dark;
+  --canvas: #fcfcfb;
+  --ink: #20201f;
+  --muted: #626260;
+  --line: #e5e5e1;
+  --subtle: #f3f3f1;
+  --accent: #315d50;
+  --glow: rgb(84 158 134 / 13%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --canvas: #151817;
+    --ink: #efefed;
+    --muted: #aeaeaa;
+    --line: #343432;
+    --subtle: #222221;
+    --accent: #a0cdbd;
+    --glow: rgb(104 189 158 / 13%);
+  }
+}
+
+body {
+  @apply bg-canvas text-ink antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.contact-link {
+  @apply inline-flex min-h-8 items-center gap-1 text-sm text-muted underline decoration-line underline-offset-4 hover:text-accent hover:decoration-current;
+}
+
+section[id] {
+  scroll-margin-top: 2rem;
+}
+
+.section-title {
+  @apply mb-4 text-xl font-semibold tracking-[-0.035em];
+}
+
+.section-link {
+  @apply inline-flex min-h-8 items-center gap-3 text-sm font-medium text-muted hover:text-accent focus-visible:text-accent;
+}
+
+@media (min-width: 64rem) {
+  .section-link::before {
+    content: "";
+    width: 1.5rem;
+    height: 1px;
+    background: currentColor;
+  }
+}
+
+.inline-link {
+  @apply text-ink underline decoration-line underline-offset-4 hover:text-accent hover:decoration-current;
+}
+
+.entry-link {
+  @apply py-4 hover:bg-subtle focus-visible:bg-subtle;
+}
+
+.entry-title {
+  @apply text-[0.975rem] font-semibold tracking-tight;
+}
+
+.entry-link:hover .entry-title,
+.entry-link:focus-visible .entry-title {
+  color: var(--accent);
+}
+
+.entry-description {
+  @apply mt-0.5 text-sm leading-relaxed text-muted;
+}
+
+.entry-arrow {
+  @apply mt-0.5 mr-1 shrink-0 text-muted;
+}
+
+.skip-link {
+  @apply fixed top-4 left-4 z-10 -translate-y-[200%] bg-canvas px-3 py-2 focus:translate-y-0;
+}
+
+.cursor-spotlight {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    32rem circle at var(--cursor-x, 50%) var(--cursor-y, 50%),
+    var(--glow),
+    transparent 72%
+  );
+}
+
+@media (any-hover: hover) and (any-pointer: fine) and (
+    prefers-reduced-motion: no-preference
+  ) {
+  .cursor-spotlight {
+    transition: opacity 160ms ease-out;
+  }
+
+  .cursor-spotlight[data-visible="true"] {
+    opacity: 1;
+  }
+}
